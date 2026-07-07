@@ -2,7 +2,7 @@ services:
   - type: web
     name: telemedicine-backend
     env: node
-    buildCommand: cd backend && npm install
+    buildCommand: cd backend && npm install && cd ../frontend && npm install && npx vite build
     startCommand: cd backend && node server.js
     envVars:
       - key: MONGO_URI
@@ -13,7 +13,9 @@ services:
         value: 6c10c044597376fcf45ff5d05eb981eee61fbb07bb57f0ef71d71913b957b8c2
       - key: JWT_SECRET
         value: telemedicine_super_secret_jwt_key_2026
-      - key: REDIS_URL
-        value: redis://default:A4u343n72h7g8svnq79tsp7o830xltz3kru1wuba28ebjssxc2n@localhost:6379
       - key: PAYMENT_UPI_ID
         value: +918089104304
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 5000

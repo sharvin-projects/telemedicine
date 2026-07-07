@@ -16,8 +16,13 @@ const io = new Server(server, {
 app.use(cors());
 app.use(express.json());
 
+// Serve static files from frontend build
+const path = require('path');
+app.use(express.static(path.join(__dirname, '../frontend/dist')));
+
 // Database connection
 mongoose.connect(process.env.MONGO_URI)
+
     .then(() => console.log('MongoDB connected'))
     .catch(err => console.error('MongoDB connection error:', err));
 
@@ -28,8 +33,14 @@ app.use('/api/appointments', require('./routes/appointments'));
 app.use('/api/prescriptions', require('./routes/prescriptions'));
 app.use('/api/devices', require('./routes/devices'));
 
+// Catch-all route to serve frontend
+app.get('*', (req, res) => {
+    res.sendFile(path.join(__dirname, '../frontend/dist', 'index.html'));
+});
+
 // Socket.IO for real-time chat
 io.on('connection', (socket) => {
+
     console.log('A user connected:', socket.id);
 
     socket.on('join_room', (roomId) => {
